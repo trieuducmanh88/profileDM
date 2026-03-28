@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRIEU DUC MANH | DIGITAL IDENTITY</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=Plus+Jakarta+Sans:wght@300;500;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #00f2ff;
+            --bg-deep: #020617;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border: rgba(0, 242, 255, 0.15);
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: #fff;
+            margin: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-image: radial-gradient(circle at 15% 15%, #0f172a 0%, transparent 40%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container { width: 100%; max-width: 800px; margin: 40px auto; padding: 40px 20px; box-sizing: border-box; }
+
+        header.hero { text-align: center; margin-bottom: 50px; }
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.8rem, 8vw, 3.5rem);
+            margin: 0;
+            letter-spacing: 5px;
+            background: linear-gradient(to right, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+        }
+        .nickname { font-size: 1rem; letter-spacing: 5px; color: var(--primary); text-transform: uppercase; margin-top: 8px; opacity: 0.8; }
+
+        /* Hub Cards */
+        .hub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px; margin-bottom: 40px; }
+        .info-link { text-decoration: none; color: inherit; display: block; }
+        .info-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 22px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            transition: 0.3s;
+            position: relative;
+        }
+        .info-card:hover { border-color: var(--primary); transform: translateY(-5px); background: rgba(0, 242, 255, 0.05); }
+        .info-card i { position: absolute; right: 20px; top: 20px; color: var(--primary); opacity: 0.5; }
+        .info-card label { font-size: 0.6rem; text-transform: uppercase; color: var(--primary); letter-spacing: 2px; display: block; margin-bottom: 8px; font-weight: 800; }
+        .info-card .value { font-family: 'Orbitron', sans-serif; font-size: 1.2rem; }
+
+        /* Social Buttons */
+        .links-flex { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 50px; justify-content: center; }
+        .link-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 12px 22px;
+            border-radius: 50px;
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+        .link-btn:hover { background: var(--primary); color: #000; border-color: var(--primary); }
+        .btn-locket { background: linear-gradient(45deg, #ffb700, #ff8800) !important; color: #000 !important; border: none !important; }
+
+        /* Form Kết nối nhanh - Gửi vào Sheets */
+        .message-box { background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border); padding: 30px; border-radius: 25px; }
+        .message-box h3 { font-family: 'Orbitron', sans-serif; margin-top: 0; color: var(--primary); text-align: center; margin-bottom: 20px; }
+        input, textarea { width: 100%; background: rgba(0,0,0,0.4); border: 1px solid var(--border); padding: 14px; border-radius: 12px; color: #fff; font-family: inherit; margin-bottom: 15px; box-sizing: border-box; }
+        .send-btn { width: 100%; padding: 16px; background: var(--primary); border: none; border-radius: 12px; font-weight: 900; text-transform: uppercase; cursor: pointer; font-family: 'Orbitron', sans-serif; transition: 0.3s; }
+        .send-btn:hover { box-shadow: 0 0 20px var(--primary); letter-spacing: 2px; }
+
+        .motto-footer { text-align: center; margin-top: 60px; padding-top: 40px; border-top: 1px solid var(--border); }
+        .motto-text { font-family: 'Orbitron', sans-serif; font-size: 1.8rem; text-shadow: 0 0 10px var(--primary); margin: 0; }
+        .motto-sub { color: var(--primary); font-size: 0.7rem; letter-spacing: 6px; text-transform: uppercase; margin-top: 5px; }
+
+        #copyAlert { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--primary); color: #000; padding: 10px 20px; border-radius: 50px; font-weight: bold; display: none; z-index: 99; }
+    </style>
+</head>
+<body>
+
+    <div id="copyAlert">Đã copy thành công!</div>
+
+    <div class="container">
+        <header class="hero">
+            <h1>TRIEU DUC MANH</h1>
+            <div class="nickname">MANH CR</div>
+        </header>
+
+        <div class="hub-grid">
+            <a href="tel:0358645780" class="info-link">
+                <div class="info-card">
+                    <i class="fa-solid fa-phone"></i>
+                    <label>Hotline Connection</label>
+                    <span class="value">0358.645.780</span>
+                </div>
+            </a>
+
+            <div class="info-card" onclick="copyText('0402227896886')">
+                <i class="fa-solid fa-credit-card"></i>
+                <label>MB Bank (TRIEU DUC MANH)</label>
+                <span class="value">0402.2278.96886</span>
+            </div>
+
+            <a href="mailto:trieuducmanh6886@gmail.com" class="info-link" style="grid-column: 1 / -1;">
+                <div class="info-card">
+                    <i class="fa-solid fa-envelope"></i>
+                    <label>Official Email</label>
+                    <span class="value" style="text-transform: lowercase; font-size: 1.1rem;">trieuducmanh6886@gmail.com</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="links-flex">
+            <a href="https://facebook.com/thay_link_fb_con" class="link-btn"><i class="fa-brands fa-facebook"></i> Facebook</a>
+            <a href="https://instagram.com/thay_link_ig_con" class="link-btn"><i class="fa-brands fa-instagram"></i> Instagram</a>
+            <a href="https://tiktok.com/@thay_link_tt_con" class="link-btn"><i class="fa-brands fa-tiktok"></i> TikTok</a>
+            <a href="https://locket.cam/thay_link_locket" class="link-btn btn-locket"><i class="fa-solid fa-camera-retro"></i> Locket</a>
+        </div>
+
+       <div class="message-box">
+   <div class="message-box">
+    <h3>KẾT NỐI NHANH</h3>
+    <form id="googleForm" action="https://docs.google.com/forms/d/e/1FAIpQLSdO7u0O6E0k7E8u5O3E6W7_UvNqS3m8W8yXy_u-oG_h-m-L5A/formResponse" method="POST" target="hidden_iframe">
+        <input type="text" name="entry.2005620554" placeholder="Tên của bạn..." required>
+        <textarea name="entry.839337160" rows="3" placeholder="Lời nhắn gửi đến Mạnh..." required></textarea>
+        <button type="submit" class="send-btn" onclick="submitted=true;">GỬI LỜI NHẮN</button>
+    </form>
+    <script type="text/javascript">var submitted=false;</script>
+    <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;" onload="if(submitted) { alert('Mạnh đã nhận được lời nhắn! Luisvuiton!'); window.location.reload(); }"></iframe>
+</div>
+    
+    <script type="text/javascript">var submitted=false;</script>
+    <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;" onload="if(submitted) {alert('Mạnh đã nhận được lời nhắn! Luisvuiton!'); location.reload();}"></iframe>
+</div>
+
+        <div class="motto-footer">
+            <p class="motto-text">LUISVUITON</p>
+            <p class="motto-sub">LUÔN VUI TƯƠI</p>
+        </div>
+    </div>
+
+    <script>
+        function copyText(val) {
+            navigator.clipboard.writeText(val);
+            const alertBox = document.getElementById('copyAlert');
+            alertBox.style.display = 'block';
+            setTimeout(() => alertBox.style.display = 'none', 2000);
+        }
+    </script>
+</body>
+</html>
